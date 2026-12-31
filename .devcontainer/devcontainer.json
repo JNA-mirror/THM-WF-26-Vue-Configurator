@@ -30,8 +30,8 @@
   },
   // Automatically install dependencies if package.json exists
     "postCreateCommand": {
-      "install-backend": "if [ -d backend ]; then cd Vue-Frontend && if [ -f package.json ]; then npm install; fi; fi",
-      "install-frontend":"if [ -d frontend ]; then cd Vue-Frontend && if [ -f package.json ]; then npm install; fi; fi",
+      "install-backend": "if [ -d backend ]; then cd backend && if [ -f package.json ]; then npm install; fi; fi",
+      "install-frontend":"if [ -d frontend ]; then cd frontend && if [ -f package.json ]; then npm install; fi; fi",
     },
 
   "remoteUser": "node"
