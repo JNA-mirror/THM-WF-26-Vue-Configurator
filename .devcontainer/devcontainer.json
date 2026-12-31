@@ -17,6 +17,15 @@
       "8080": { "label": "phpMyAdmin" }
     },
   "customizations": {
+    "zed": {
+          "extensions": [
+            "vue",
+            "sql",
+            "dockerfile",
+            "html",
+            "emmet"
+          ]
+        },
     "vscode": {
       "extensions": [
         "Vue.volar",
