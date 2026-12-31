@@ -1,0 +1,38 @@
+{
+  "name": "Express + Vue + MySQL + phpMyAdmin",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "initializeCommand": "echo localWorkspaceFolderBasename=${localWorkspaceFolderBasename} > .devcontainer/.env",
+
+  "forwardPorts": [
+        3000,
+        5173,
+        5174,
+      ],
+    "portsAttributes": {
+      "3000": { "label": "Express Backend" },
+      "5174": { "label": "Vue Frontend (Vite)" },
+      "3306": { "label": "MySQL Database" },
+      "8080": { "label": "phpMyAdmin" }
+    },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Vue.volar",
+        "vitest.explorer",
+        "ms-playwright.playwright",
+        "dbaeumer.vscode-eslint",
+        "EditorConfig.EditorConfig",
+        "oxc.oxc-vscode"
+      ]
+    }
+  },
+  // Automatically install dependencies if package.json exists
+    "postCreateCommand": {
+      "install-backend": "if [ -d backend ]; then cd Vue-Frontend && if [ -f package.json ]; then npm install; fi; fi",
+      "install-frontend":"if [ -d frontend ]; then cd Vue-Frontend && if [ -f package.json ]; then npm install; fi; fi",
+    },
+
+  "remoteUser": "node"
+}
